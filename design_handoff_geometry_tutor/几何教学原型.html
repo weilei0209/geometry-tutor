@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<title>几何课堂 · 互动黑板</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Patrick+Hand&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; padding: 0; background: #0d1424; font-family: "Caveat", cursive; }
+  input[type="range"] { -webkit-appearance: none; height: 4px; background: rgba(255,248,220,0.15); border-radius: 2px; outline: none; }
+  input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: currentColor; cursor: pointer; }
+  input[type="number"] { font-variant-numeric: tabular-nums; }
+  button:hover { filter: brightness(1.1); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<script type="text/babel" src="geometry-engine.jsx"></script>
+<script type="text/babel" src="skin-chalkboard.jsx"></script>
+
+<script type="text/babel">
+  const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+    "palette": "classic",
+    "curveWidth": 3.2,
+    "gridDensity": 1.25,
+    "chalkDust": true,
+    "showKnowledge": true,
+    "showChallenge": true
+  }/*EDITMODE-END*/;
+
+  function App() {
+    const [t, setTweak] = useTweaks(TWEAK_DEFAULTS);
+    return (
+      <>
+        <ChalkboardSkin tweaks={t} />
+        <TweaksPanel>
+          <TweakSection label="风格" />
+          <TweakRadio label="配色" value={t.palette}
+            options={[
+              {value: 'classic', label: '经典绿'},
+              {value: 'midnight', label: '午夜蓝'},
+              {value: 'slate', label: '石板灰'},
+            ]}
+            onChange={v => setTweak('palette', v)} />
+          <TweakToggle label="粉笔灰尘" value={t.chalkDust}
+            onChange={v => setTweak('chalkDust', v)} />
+          <TweakSection label="图象" />
+          <TweakSlider label="曲线粗细" value={t.curveWidth}
+            min={1} max={5} step={0.2} unit="px"
+            onChange={v => setTweak('curveWidth', v)} />
+          <TweakSlider label="网格密度" value={t.gridDensity}
+            min={0} max={3} step={0.25}
+            onChange={v => setTweak('gridDensity', v)} />
+          <TweakSection label="教学板块" />
+          <TweakToggle label="显示笔记" value={t.showKnowledge}
+            onChange={v => setTweak('showKnowledge', v)} />
+          <TweakToggle label="显示挑战题" value={t.showChallenge}
+            onChange={v => setTweak('showChallenge', v)} />
+        </TweaksPanel>
+      </>
+    );
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>
